@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Help - User Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .help-section { margin-bottom: 40px; }
+        .role-badge { font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-info px-4">
+        <span class="navbar-brand fw-bold">🏖️ Ocean View Resort — Help & User Guide</span>
+        <a href="javascript:history.back()" class="btn btn-outline-light btn-sm">Back</a>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary">Ocean View Resort Reservation System</h2>
+            <p class="text-muted">Complete User Guide for New Staff Members</p>
+        </div>
+
+        <!-- Login Section -->
+        <div class="help-section">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">🔐 How to Login</h4>
+                </div>
+                <div class="card-body">
+                    <ol class="mb-0">
+                        <li>Open your web browser and go to <strong>http://localhost:8080</strong></li>
+                        <li>Enter your <strong>username</strong> and <strong>password</strong> provided by IT Admin</li>
+                        <li>Click the <strong>Login</strong> button</li>
+                        <li>You will be redirected to your role-specific dashboard based on your permissions</li>
+                        <li>To logout, click the <strong>Logout</strong> button in the top-right corner of any page</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- IT Admin Section -->
+        <div class="help-section">
+            <div class="card shadow-sm border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">👨‍💼 IT Admin Guide <span class="badge bg-light text-primary role-badge">ADMIN Role</span></h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-primary">Main Responsibilities</h5>
+                    <ul>
+                        <li>Manage system users (Receptionists, Managers, other Admins)</li>
+                        <li>View all guests and reservations for oversight</li>
+                        <li>Maintain system security and access control</li>
+                    </ul>
+
+                    <h5 class="text-primary mt-4">How to Register a New User</h5>
+                    <ol>
+                        <li>From Admin Dashboard, click <strong>"Manage Users"</strong></li>
+                        <li>Click <strong>"+ Register New User"</strong> button</li>
+                        <li>Enter the new user's <strong>username</strong> (must be unique)</li>
+                        <li>Enter a <strong>password</strong> for the new user</li>
+                        <li>Select their <strong>role</strong>: IT Admin, Receptionist, or Manager</li>
+                        <li>Click <strong>"Register User"</strong></li>
+                        <li>The new user can now login with these credentials</li>
+                    </ol>
+
+                    <h5 class="text-primary mt-4">How to Delete a User</h5>
+                    <ol>
+                        <li>From Admin Dashboard, click <strong>"Manage Users"</strong></li>
+                        <li>Find the user you want to remove in the table</li>
+                        <li>Click the <strong>"Delete"</strong> button next to their name</li>
+                        <li>Confirm the deletion in the popup dialog</li>
+                        <li>The user will be removed from the system immediately</li>
+                    </ol>
+
+                    <h5 class="text-primary mt-4">How to View Guests and Reservations</h5>
+                    <ol>
+                        <li>Click <strong>"View Guests"</strong> to see all registered guests</li>
+                        <li>Click <strong>"View Reservations"</strong> to see all bookings</li>
+                        <li>These are read-only views for monitoring purposes</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receptionist Section -->
+        <div class="help-section">
+            <div class="card shadow-sm border-success">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">👩‍💼 Receptionist Guide <span class="badge bg-light text-success role-badge">RECEPTIONIST Role</span></h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-success">Main Responsibilities</h5>
+                    <ul>
+                        <li>Register new guests in the system</li>
+                        <li>Create and manage reservations</li>
+                        <li>Calculate and print guest bills</li>
+                        <li>Cancel reservations when needed</li>
+                    </ul>
+
+                    <h5 class="text-success mt-4">How to Register a New Guest</h5>
+                    <ol>
+                        <li>From Receptionist Dashboard, click <strong>"Register Guest"</strong></li>
+                        <li>Fill in all guest information:
+                            <ul>
+                                <li><strong>Full Name:</strong> Guest's complete name</li>
+                                <li><strong>Country:</strong> Country of origin</li>
+                                <li><strong>Age:</strong> Must be between 1-120</li>
+                                <li><strong>Gender:</strong> Select Male or Female</li>
+                                <li><strong>Contact Number:</strong> Phone number</li>
+                                <li><strong>Address:</strong> Full residential address</li>
+                            </ul>
+                        </li>
+                        <li>Click <strong>"Register Guest"</strong> to save</li>
+                        <li>The guest is now in the system and ready for booking</li>
+                    </ol>
+
+                    <h5 class="text-success mt-4">How to Add a New Reservation</h5>
+                    <ol>
+                        <li>Make sure the guest is already registered (if not, register them first)</li>
+                        <li>From Receptionist Dashboard, click <strong>"Add Reservation"</strong></li>
+                        <li>Select the guest from the dropdown (shows Guest Name and ID)</li>
+                        <li>Choose <strong>Room Type:</strong>
+                            <ul>
+                                <li><strong>Luxury Room:</strong> Rs. 450,000 per night</li>
+                                <li><strong>Standard Room:</strong> Rs. 35,000 per night</li>
+                            </ul>
+                        </li>
+                        <li>Enter <strong>Number of Nights</strong> guest will stay</li>
+                        <li><strong>Estimated Bill Preview</strong> will calculate automatically as you type</li>
+                        <li>Enter <strong>Check-In Date</strong> (when guest arrives)</li>
+                        <li>Enter <strong>Check-Out Date</strong> (when guest leaves)</li>
+                        <li>Click <strong>"Confirm Reservation"</strong></li>
+                        <li>You will be automatically redirected to the <strong>Bill Page</strong></li>
+                    </ol>
+
+                    <h5 class="text-success mt-4">How to View and Manage Reservations</h5>
+                    <ol>
+                        <li>From Receptionist Dashboard, click <strong>"View Reservations"</strong></li>
+                        <li>You will see a table with all reservations showing:
+                            <ul>
+                                <li>Reservation ID, Guest Name, Room Type, Nights</li>
+                                <li>Total Bill, Check-In/Check-Out Dates, Status</li>
+                            </ul>
+                        </li>
+                        <li>To view a bill, click the <strong>"Bill"</strong> button</li>
+                        <li>To cancel a confirmed reservation, click the <strong>"Cancel"</strong> button</li>
+                        <li>Status will change from <span class="badge bg-success">CONFIRMED</span> to <span class="badge bg-danger">CANCELLED</span></li>
+                    </ol>
+
+                    <h5 class="text-success mt-4">How to Print a Bill</h5>
+                    <ol>
+                        <li>Go to <strong>"View Reservations"</strong></li>
+                        <li>Click the <strong>"Bill"</strong> button next to any reservation</li>
+                        <li>The bill page will show:
+                            <ul>
+                                <li>Guest details, Room type, Rate per night</li>
+                                <li>Number of nights, Total bill amount</li>
+                            </ul>
+                        </li>
+                        <li>Click the <strong>"🖨️ Print"</strong> button to print</li>
+                        <li>Click <strong>"Back"</strong> to return to reservations list</li>
+                    </ol>
+
+                    <div class="alert alert-info mt-4">
+                        <strong>💡 Tip:</strong> The bill is automatically calculated as: <br>
+                        <strong>Total Bill = Number of Nights × Room Rate</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manager Section -->
+        <div class="help-section">
+            <div class="card shadow-sm border-dark">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">📊 Manager Guide <span class="badge bg-light text-dark role-badge">MANAGER Role</span></h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-dark">Main Responsibilities</h5>
+                    <ul>
+                        <li>Monitor all guest registrations</li>
+                        <li>Review all reservation data</li>
+                        <li>Generate reports and insights for management</li>
+                    </ul>
+
+                    <h5 class="text-dark mt-4">How to View Guests</h5>
+                    <ol>
+                        <li>From Manager Dashboard, click <strong>"View Guests"</strong></li>
+                        <li>You will see a table showing all registered guests with:
+                            <ul>
+                                <li>Guest ID, Full Name, Country, Age</li>
+                                <li>Gender, Contact Number, Address</li>
+                            </ul>
+                        </li>
+                        <li>This is a <strong>read-only view</strong> — you cannot edit or delete guests</li>
+                    </ol>
+
+                    <h5 class="text-dark mt-4">How to View Reservations</h5>
+                    <ol>
+                        <li>From Manager Dashboard, click <strong>"View Reservations"</strong></li>
+                        <li>You will see a table showing all reservations with:
+                            <ul>
+                                <li>Reservation ID, Guest Name, Room Type</li>
+                                <li>Number of Nights, Total Bill</li>
+                                <li>Check-In/Check-Out Dates, Status</li>
+                            </ul>
+                        </li>
+                        <li>Status badges show: <span class="badge bg-success">CONFIRMED</span> or <span class="badge bg-danger">CANCELLED</span></li>
+                        <li>This is a <strong>read-only view</strong> — you cannot cancel or modify reservations</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-4">
+                        <strong>⚠️ Note:</strong> Managers have <strong>read-only access</strong>. You can view all data but cannot make changes. Contact the Receptionist or IT Admin for any modifications.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Rates Reference -->
+        <div class="help-section">
+            <div class="card shadow-sm border-info">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">💰 Room Rates Reference</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead class="table-info">
+                            <tr>
+                                <th>Room Type</th>
+                                <th>Rate Per Night</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Luxury Room</strong></td>
+                                <td><strong>Rs. 450,000</strong></td>
+                                <td>Premium accommodation with ocean view and luxury amenities</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Standard Room</strong></td>
+                                <td><strong>Rs. 35,000</strong></td>
+                                <td>Comfortable accommodation with standard facilities</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Issues -->
+        <div class="help-section">
+            <div class="card shadow-sm border-warning">
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">🔧 Common Issues & Solutions</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-warning">Problem: Cannot Login</h5>
+                    <p><strong>Solution:</strong> Check your username and password are correct. Contact IT Admin if you forgot your password.</p>
+
+                    <h5 class="text-warning mt-3">Problem: Guest Not in Dropdown When Adding Reservation</h5>
+                    <p><strong>Solution:</strong> The guest must be registered first. Go to "Register Guest" and add them before creating a reservation.</p>
+
+                    <h5 class="text-warning mt-3">Problem: Bill Not Calculating</h5>
+                    <p><strong>Solution:</strong> Make sure you have selected both Room Type and Number of Nights. The preview will appear automatically.</p>
+
+                    <h5 class="text-warning mt-3">Problem: Cannot Access a Feature</h5>
+                    <p><strong>Solution:</strong> Check your role permissions. Not all users have access to all features. Contact IT Admin if you need different permissions.</p>
+
+                    <h5 class="text-warning mt-3">Problem: Application Not Loading</h5>
+                    <p><strong>Solution:</strong> Check that the server is running. Contact IT Admin or system administrator.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center mt-5 mb-4">
+            <div class="alert alert-light border">
+                <h5 class="text-primary">Need More Help?</h5>
+                <p class="mb-0">Contact IT Admin for technical support or additional training.<br>
+                   <strong>Ocean View Resort, Galle, Sri Lanka</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

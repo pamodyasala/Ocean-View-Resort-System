@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Print Bill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+        }
+        .bill-box {
+            max-width: 600px;
+            margin: 40px auto;
+            border: 2px solid #198754;
+            border-radius: 12px;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bill-box shadow">
+        <div class="text-center mb-4">
+            <h3 class="text-success fw-bold">🏖️ Ocean View Resort</h3>
+            <p class="text-muted mb-0">Galle, Sri Lanka</p>
+            <hr>
+            <h5>RESERVATION BILL</h5>
+        </div>
+        <table class="table table-borderless">
+            <tr>
+                <td class="fw-bold">Reservation ID</td>
+                <td th:text="${reservation.reservationId}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Guest Name</td>
+                <td th:text="${reservation.guest.fullName}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Country</td>
+                <td th:text="${reservation.guest.country}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Room Type</td>
+                <td th:text="${reservation.roomType}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Rate Per Night</td>
+                <td th:text="'Rs. ' + ${ratePerNight}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Number of Nights</td>
+                <td th:text="${reservation.nights}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Check-In Date</td>
+                <td th:text="${reservation.checkInDate}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Check-Out Date</td>
+                <td th:text="${reservation.checkOutDate}"></td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Status</td>
+                <td>
+                    <span th:text="${reservation.status}"
+                          th:class="${reservation.status == 'CONFIRMED'} ?
+                          'badge bg-success' : 'badge bg-danger'">
+                    </span>
+                </td>
+            </tr>
+            <tr class="table-success">
+                <td class="fw-bold fs-5">TOTAL BILL</td>
+                <td class="fw-bold fs-5"
+                    th:text="'Rs. ' + ${reservation.totalBill}">
+                </td>
+            </tr>
+        </table>
+        <hr>
+        <p class="text-center text-muted small">Thank you for choosing Ocean View Resort!</p>
+        <div class="d-flex justify-content-between no-print mt-3">
+            <a href="/receptionist/reservations" class="btn btn-secondary btn-sm">Back</a>
+            <button onclick="window.print()" class="btn btn-success btn-sm">🖨️ Print</button>
+        </div>
+    </div>
+</body>
+</html>
